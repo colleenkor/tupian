@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>图片字幕生成器</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="top-section">
+            <h1>图片字幕生成器</h1>
+            
+            <div class="controls">
+                <div class="upload-section">
+                    <label for="imageUpload" class="upload-btn">选择文件</label>
+                    <input type="file" id="imageUpload" accept="image/*" style="display: none;">
+                    <span id="fileName">未选择文件</span>
+                </div>
+                
+                <div class="style-controls">
+                    <div class="control-row">
+                        <div class="control-group">
+                            <label for="fontHeight">字幕高度(px)：</label>
+                            <input type="number" id="fontHeight" min="20" max="200" value="60">
+                        </div>
+                        
+                        <div class="control-group">
+                            <label for="fontSize">字体大小(px)：</label>
+                            <input type="number" id="fontSize" min="10" max="100" value="24">
+                        </div>
+                        
+                        <div class="control-group">
+                            <label for="fontFamily">字体系列：</label>
+                            <select id="fontFamily">
+                                <option value="Arial, sans-serif">Arial</option>
+                                <option value="'Microsoft YaHei', sans-serif" selected>微软雅黑</option>
+                                <option value="'SimHei', sans-serif">黑体</option>
+                                <option value="'SimSun', serif">宋体</option>
+                                <option value="'KaiTi', serif">楷体</option>
+                                <option value="'Times New Roman', serif">Times New Roman</option>
+                                <option value="'Georgia', serif">Georgia</option>
+                                <option value="'Courier New', monospace">Courier New</option>
+                            </select>
+                        </div>
+                        
+                        <div class="control-group">
+                            <label for="fontWeight">字体粗细：</label>
+                            <select id="fontWeight">
+                                <option value="normal">正常</option>
+                                <option value="bold" selected>粗体</option>
+                                <option value="bolder">更粗</option>
+                                <option value="lighter">细体</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="control-row">
+                        <div class="control-group">
+                            <label for="textColor">字体颜色：</label>
+                            <input type="color" id="textColor" value="#ffffff">
+                        </div>
+                        
+                        <div class="control-group">
+                            <label for="strokeColor">轮廓颜色：</label>
+                            <input type="color" id="strokeColor" value="#000000">
+                        </div>
+                        
+                        <div class="control-group">
+                            <label for="strokeWidth">轮廓宽度：</label>
+                            <input type="number" id="strokeWidth" min="0" max="10" value="2" step="0.5">
+                        </div>
+                        
+                        <div class="control-group">
+                            <label for="textShadow">文字阴影：</label>
+                            <input type="checkbox" id="textShadow" checked>
+                        </div>
+                    </div>
+                    
+                    <div class="control-row">
+                        <div class="control-group">
+                            <label for="shadowColor">阴影颜色：</label>
+                            <input type="color" id="shadowColor" value="#000000">
+                        </div>
+                        
+                        <div class="control-group">
+                            <label for="shadowBlur">阴影模糊：</label>
+                            <input type="number" id="shadowBlur" min="0" max="20" value="4">
+                        </div>
+                        
+                        <div class="control-group">
+                            <label for="shadowOffsetX">阴影X偏移：</label>
+                            <input type="number" id="shadowOffsetX" min="-10" max="10" value="2">
+                        </div>
+                        
+                        <div class="control-group">
+                            <label for="shadowOffsetY">阴影Y偏移：</label>
+                            <input type="number" id="shadowOffsetY" min="-10" max="10" value="2">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="text-section">
+                    <label for="textInput">别的</label>
+                    <textarea id="textInput" placeholder="我在给自己写代码\n对，这样头\n确信门锁都能自己代码了"></textarea>
+                </div>
+                
+                <div class="action-buttons">
+                    <button id="generateBtn" class="generate-btn">生成字幕图片</button>
+                    <button id="downloadBtn" class="download-btn" disabled>保存图片</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="bottom-section">
+            <div class="preview-section">
+                <div id="previewContainer">
+                    <canvas id="canvas"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
